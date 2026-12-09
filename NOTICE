@@ -1,0 +1,9 @@
+KV-Edit native serving extension
+Copyright 2026 Nathan Ouyang
+
+Contains AKV, pinned to upstream commit
+c567a429a058f1abce3b2879e69978b09e0fda4c:
+https://github.com/thu-nics/AKV
+AKV and its Apache-2.0 license and attribution are retained in engines/akv.
+AKV's builder fetches a pinned SGLang source revision and applies its patch and
+overlays. Generated SGLang source, model weights and environments are excluded.

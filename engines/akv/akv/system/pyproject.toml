@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "akv-system"
+version = "0.1.0"
+description = "Drop and reposition KV cache through SGLang's stateless API"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+    "sglang==0.5.20+akv",
+    "sglang-router==0.3.2+akv",
+    "mooncake-transfer-engine-cuda13==0.3.13",
+]
+
+[tool.uv.sources]
+sglang = { path = "build/sglang", editable = true }
+sglang-router = { path = "build/gateway" }
+
+[tool.setuptools]
+packages = ["akv.system", "akv.system.branching", "akv.system.native"]
+package-dir = { "akv.system" = ".", "akv.system.branching" = "branching", "akv.system.native" = "native" }
+include-package-data = false
+
+[tool.setuptools.package-data]
+"akv.system" = ["pyproject.toml", "LICENSE", "sglang.patch", "sglang/**/*.py", "build/*/pyproject.toml", "build/*/backend.py"]
+
+[tool.akv]
+upstream = "https://github.com/sgl-project/sglang.git"
+base = "94602c9c2b7cbdb8efd5c52802dac6a1c180089e"
+base-tree = "0fa78f29657df0caa5520eca15bde377d19b9411"
+tree = "5fcf80faaf732771bcc6160268ed51b1f632b859"
+patch-sha256 = "14b30062400713cbd26fe694e988a9865f94efaf1094e9e83b072a780caa34c9"

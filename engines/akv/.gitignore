@@ -1,0 +1,15 @@
+.venv/
+.venv-*/
+akv/system/.sglang/
+akv/system/.sglang.*
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+/build/
+/akv/agent/build/
+/akv/system/build/lib/
+/akv/system/build/bdist.*/
+# Preserve ignored artifacts left by older source layouts.
+/akvsgl/build/
+/akvsgl/*.egg-info/

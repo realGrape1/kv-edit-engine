@@ -1,0 +1,120 @@
+{
+  "description": "One recorded native Qwen3-4B run of a fictional Harbor login-redirect scenario. Preparation is synchronized backend wall time, excluding HTTP/network and decoding. KV edit measured before full prefill; one sample per operation; representations are not semantically equivalent.",
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "backend": "akv-native-sglang",
+  "operations": {
+    "import": {
+      "elapsed_seconds_including_request_overhead": 3.116,
+      "stats": {
+        "prefilled_tokens": 0,
+        "reused_tokens": 1548,
+        "repositioned_tokens": 1269,
+        "decoded_tokens": 0,
+        "native_scheduler": true,
+        "comparison": {
+          "scope": "history preparation; no decoding",
+          "samples": 1,
+          "timing": "synchronized backend wall time; excludes HTTP/network",
+          "kv_operations": {
+            "elapsed_ms": 6.367900000441296,
+            "forwarded_tokens": 0
+          },
+          "same_token_sequence": true,
+          "semantics_equivalent": false,
+          "fresh_reconstruction": {
+            "elapsed_ms": 115.65941899971222,
+            "forwarded_tokens": 1548,
+            "cached_tokens": 0
+          },
+          "forwarded_tokens_saved": 1548
+        }
+      }
+    },
+    "insert": {
+      "elapsed_seconds_including_request_overhead": 2.849,
+      "stats": {
+        "prefilled_tokens": 40,
+        "reused_tokens": 1548,
+        "repositioned_tokens": 1508,
+        "decoded_tokens": 0,
+        "native_scheduler": true,
+        "comparison": {
+          "scope": "history preparation; no decoding",
+          "samples": 1,
+          "timing": "synchronized backend wall time; excludes HTTP/network",
+          "kv_operations": {
+            "elapsed_ms": 27.122167000015907,
+            "forwarded_tokens": 40
+          },
+          "same_token_sequence": true,
+          "semantics_equivalent": false,
+          "fresh_reconstruction": {
+            "elapsed_ms": 116.17641300017567,
+            "forwarded_tokens": 1588,
+            "cached_tokens": 0
+          },
+          "forwarded_tokens_saved": 1548
+        }
+      }
+    },
+    "delete": {
+      "elapsed_seconds_including_request_overhead": 2.741,
+      "stats": {
+        "prefilled_tokens": 0,
+        "reused_tokens": 498,
+        "repositioned_tokens": 112,
+        "decoded_tokens": 0,
+        "native_scheduler": true,
+        "comparison": {
+          "scope": "history preparation; no decoding",
+          "samples": 1,
+          "timing": "synchronized backend wall time; excludes HTTP/network",
+          "kv_operations": {
+            "elapsed_ms": 5.806283999845618,
+            "forwarded_tokens": 0
+          },
+          "same_token_sequence": true,
+          "semantics_equivalent": false,
+          "fresh_reconstruction": {
+            "elapsed_ms": 37.88496900051541,
+            "forwarded_tokens": 498,
+            "cached_tokens": 0
+          },
+          "forwarded_tokens_saved": 498
+        }
+      }
+    },
+    "ask": {
+      "elapsed_seconds_including_request_overhead": 4.848,
+      "stats": {
+        "prefilled_tokens": 96,
+        "reused_tokens": 498,
+        "repositioned_tokens": 0,
+        "decoded_tokens": 142,
+        "native_final_token_prefill": 1,
+        "native_cached_prompt_tokens": 498,
+        "native_scheduler": true,
+        "finish_reason": "stop",
+        "native_finish_reason": {
+          "type": "stop",
+          "matched": 151645
+        },
+        "max_new_tokens": 384
+      },
+      "answer": "**Changes**  \nUpdate `requireSession.ts` to capture `returnTo` from the request URL. Modify `loginAction.ts` to use `returnTo` instead of hardcoding `/dashboard`. Update `loginForm.tsx` to include a hidden input for `returnTo`.\n\n**Redirect validation**  \nCheck if `returnTo` is same-origin and not starting with `//` or external. If invalid, default to `/dashboard`. Preserve path and query string in `returnTo`.\n\n**Tests**  \nAdd test for valid `returnTo`, invalid URLs, and no `returnTo`. Ensure `/orders?status=open` redirects correctly after login. Verify `/dashboard` is default on failure."
+    },
+    "baseline": {
+      "elapsed_seconds_including_request_overhead": 2.709,
+      "stats": {
+        "prefilled_tokens": 498,
+        "reused_tokens": 0,
+        "repositioned_tokens": 0,
+        "decoded_tokens": 0,
+        "native_scheduler": true
+      }
+    }
+  },
+  "sources_unchanged": true,
+  "passed": true
+}
